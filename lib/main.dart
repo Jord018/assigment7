@@ -1,3 +1,4 @@
+import 'package:assigment7/forthpage.dart';
 import 'package:assigment7/homepage.dart';
 import 'package:assigment7/secondpage.dart';
 import 'package:assigment7/thirdpage.dart';
@@ -32,7 +33,7 @@ class MainPage extends StatefulWidget {
 
 class _MainPageState extends State<MainPage> {
 int _currentIndex = 0;
-  var pages = <Widget>[Homepage(), Secondpage(), Thirdpage()];
+  var pages = <Widget>[Homepage(), Secondpage(), Thirdpage(), Forthpage()];
   @override
   Widget build(BuildContext context) {
     
@@ -43,8 +44,13 @@ int _currentIndex = 0;
         title: Text(widget.title),
       ),
       body: pages[_currentIndex],
-      bottomNavigationBar: BottomNavigationBar(items: btnNaveitems(),onTap: (index) => setState(() 
+      bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.shifting,
+        currentIndex: _currentIndex,
+        items: btnNaveitems(),
+        onTap: (index) => setState(() 
       {
+        print ('index: $index');
         _currentIndex = index;
       })
     ));
@@ -56,16 +62,19 @@ int _currentIndex = 0;
         Icons.home,
         Icons.search,
         Icons.settings,
+        Icons.abc
       ];
       var itemLabels = [
         'Home',
         'Search',
         'Settings',
+        'About'
       ];
       var bgColors = [
         Colors.red,
         Colors.green,
         Colors.blue,
+        Colors.yellow
       ]; 
       return List.generate(itemLabels.length, (index) =>
       BottomNavigationBarItem(
